@@ -4,6 +4,8 @@ import { getProductBySlug } from "@/db/repositories/ProductsRepository";
 import { AddToCartButton } from "@/components/AddToCartButton";
 import { formatPrice } from "@/lib/format";
 
+export const dynamic = "force-dynamic";
+
 export default async function ProductPage({ params }: { params: { slug: string } }) {
   const product = await getProductBySlug(params.slug);
   if (!product) return notFound();
